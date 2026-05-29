@@ -1,0 +1,73 @@
+# depslib dependency file v1.0
+1779769232 source:d:\ict283\topic 9\assignment2\date.cpp
+	"Date.h"
+
+1779769259 d:\ict283\topic 9\assignment2\date.h
+	<iostream>
+
+1779776979 source:d:\ict283\topic 9\assignment2\function.cpp
+	"function.h"
+
+1779774191 d:\ict283\topic 9\assignment2\function.h
+	<iostream>
+	<fstream>
+	<sstream>
+	<cmath>
+	"vector.h"
+	"WindRecType.h"
+	"ResultStruct.h"
+	"io.h"
+	"statistics.h"
+	"Map.h"
+
+1776332614 d:\ict283\topic 9\assignment2\vector.h
+
+1779774069 d:\ict283\topic 9\assignment2\windrectype.h
+	"Date.h"
+	"Time.h"
+
+1776232827 d:\ict283\topic 9\assignment2\time.h
+
+1776232885 d:\ict283\topic 9\assignment2\resultstruct.h
+
+1779771556 d:\ict283\topic 9\assignment2\io.h
+	<iostream>
+	<fstream>
+	<sstream>
+	<iomanip>
+	"Map.h"
+	"Bst.h"
+	"vector.h"
+	"WindRecType.h"
+	"ResultStruct.h"
+
+1779775605 d:\ict283\topic 9\assignment2\statistics.h
+	<cmath>
+	"vector.h"
+
+1779775014 source:d:\ict283\topic 9\assignment2\io.cpp
+	"io.h"
+	"function.h"
+
+1779776994 source:d:\ict283\topic 9\assignment2\main.cpp
+	"function.h"
+
+1779776955 source:d:\ict283\topic 9\assignment2\statistics.cpp
+	"statistics.h"
+
+1776398413 source:d:\ict283\topic 9\assignment2\time.cpp
+	"Time.h"
+
+1779767817 source:d:\ict283\topic 9\assignment2\main1.cpp
+	<iostream>
+	<cmath>
+	"vector.h"
+
+1779770403 d:\ict283\topic 9\assignment2\map.h
+	<map>
+
+1779774713 d:\ict283\topic 9\assignment2\bst.h
+	"node.h"
+
+1779177922 d:\ict283\topic 9\assignment2\node.h
+
