@@ -1,0 +1,8 @@
+<map id="SplitDateTime" name="SplitDateTime">
+<area shape="rect" id="node1" title="Splits combined date&#45;time string into Date and Time objects." alt="" coords="5,107,108,133"/>
+<area shape="rect" id="node2" href="$class_date.html#a785b3d8fbce101d565528b9032cea462" title="Sets the day value." alt="" coords="164,5,263,32"/>
+<area shape="rect" id="node3" href="$class_time.html#a79e74e17893cf244e1318ceb9b1c7f32" title="Sets the hour value." alt="" coords="162,56,265,83"/>
+<area shape="rect" id="node4" href="$class_time.html#a35779c16a9db3499a27eccd58793f3b5" title="Sets the minute value." alt="" coords="156,107,271,133"/>
+<area shape="rect" id="node5" href="$class_date.html#ab137497d665577fb8a5e964eafd7dbfd" title="Sets the month value." alt="" coords="158,157,269,184"/>
+<area shape="rect" id="node6" href="$class_date.html#ae50d821702b1998f10487e6eee3f4785" title="Sets the year value." alt="" coords="162,208,265,235"/>
+</map>

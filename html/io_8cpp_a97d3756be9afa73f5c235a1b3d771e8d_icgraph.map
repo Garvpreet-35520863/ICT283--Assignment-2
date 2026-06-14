@@ -1,0 +1,5 @@
+<map id="print_menu_2" name="print_menu_2">
+<area shape="rect" id="node1" title="Displays results for Menu Option 2 (temperature statistics)." alt="" coords="263,5,363,32"/>
+<area shape="rect" id="node2" href="$function_8h.html#a0cd82f71830b49ca42bee765bf8773fe" title="Menu Option 2: Temperature statistics per month." alt="" coords="108,5,215,32"/>
+<area shape="rect" id="node3" href="$function_8h.html#aa9e42b70229258d41fa648352e0e3c04" title="Main menu handler for user interaction." alt="" coords="5,5,60,32"/>
+</map>

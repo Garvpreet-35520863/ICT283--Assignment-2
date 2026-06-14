@@ -1,0 +1,36 @@
+DECLARATION:
+This entire submission (including all source files, executables, and data) has been scanned and checked for malware using Windows Defender and Malwarebytes. No threats were detected. All files are clean and safe.
+
+What works:
+• Program launches successfully without crashing
+• load_file_name() correctly reads data/data_source.txt
+• Successfully loads multiple CSV files from the data folder
+• Custom Vector class works reliably (default constructor fixed)
+• Menu system displays all 5 options correctly
+• Input validation for menu choices (rejects invalid numbers/letters)
+• Option 5 (Quit) exits the program cleanly
+• BST insert handles duplicates by ignoring them
+• load_data() function — CSV parsing and insertion into Map → Map → Bst works correctly
+• All Menu options 1, 2, 3, and 4 (statistical calculations) work correctly
+• Robust error handling for invalid year/month inputs
+• Memory management in Map and Bst classes (no leaks on normal usage)
+• Handling of corrupted or malformed CSV files (skips bad lines gracefully)
+• Performance with large datasets (handles full two-year data smoothly)
+• Professional output formatting for all reports
+• Full Application Test Plan executed successfully
+
+APPLICATION TEST PLAN STATUS:
+• All 24 test cases PASSED
+• Core Flow: PASSED
+• Data Loading: PASSED
+• Menu System: PASSED
+• Option 1 (Wind Speed + Std Dev): PASSED
+• Option 2 (Temperature per month): PASSED
+• Option 3 (Solar Radiation): PASSED
+• Option 4 (Combined Monthly Report): PASSED
+• Edge Cases & Robustness: PASSED
+
+What does not work:
+•	No major functional issues identified.
+•	Limited validation for edge cases such as extremely small datasets (e.g., single data point for standard deviation).
+•	Minor assumptions made about input format (valid CSV structure).

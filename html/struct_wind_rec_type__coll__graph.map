@@ -1,0 +1,5 @@
+<map id="WindRecType" name="WindRecType">
+<area shape="rect" id="node1" title="Container for date, time, speed, temp and solar." alt="" coords="66,336,169,443"/>
+<area shape="rect" id="node2" href="$class_time.html" title="Represents a time value in 24&#45;hour format." alt="" coords="5,42,104,237"/>
+<area shape="rect" id="node3" href="$class_date.html" title="Represents a calendar date (day, month, year)." alt="" coords="129,5,234,273"/>
+</map>

@@ -1,0 +1,7 @@
+<map id="get_year" name="get_year">
+<area shape="rect" id="node1" title="Gets validated year input from user." alt="" coords="263,56,335,83"/>
+<area shape="rect" id="node2" href="$function_8h.html#ac1e8324bcbc6cde619daaf38d7b82468" title="Menu Option 1: Wind speed statistics." alt="" coords="108,5,215,32"/>
+<area shape="rect" id="node4" href="$function_8h.html#a0cd82f71830b49ca42bee765bf8773fe" title="Menu Option 2: Temperature statistics per month." alt="" coords="108,56,215,83"/>
+<area shape="rect" id="node5" href="$function_8h.html#af3694b99834b0b1a4b1e204fb6b96402" title="Menu Option 4: Combined weather report." alt="" coords="108,107,215,133"/>
+<area shape="rect" id="node3" href="$function_8h.html#aa9e42b70229258d41fa648352e0e3c04" title="Main menu handler for user interaction." alt="" coords="5,56,60,83"/>
+</map>

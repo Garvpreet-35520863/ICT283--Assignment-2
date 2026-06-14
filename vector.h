@@ -44,7 +44,7 @@ public:
          * @brief Parameterized constructor
          * @param n Initial capacity of the vector
          */
-    Vector(int n);
+    explicit Vector(int n);
 
         /**
          * @brief Copy constructor
@@ -120,12 +120,9 @@ private:
 };
 
 template <class T>
-Vector<T>::Vector(){
-
-    capacity = 2;
-    size = 0;
-    data = new T[capacity];
-}
+Vector<T>::Vector()
+    : data(new T[2]), capacity(2), size(0)
+{}
 
 template <class T>
 Vector<T>::Vector(int n)
@@ -144,10 +141,11 @@ template <class T>
 Vector<T>::~Vector()
 {
     delete[] data;
+    data = nullptr;
 }
 
 template <class T>
-Vector<T>::void reset() {
+void Vector<T>::reset() {
     delete[] data;
     capacity = 2;
     size = 0;

@@ -1,0 +1,7 @@
+<map id="Time::getMinute" name="Time::getMinute">
+<area shape="rect" id="node1" title="Gets the minute value." alt="" coords="292,31,407,57"/>
+<area shape="rect" id="node2" href="$class_time.html#a59a0b94a48a14950cca38b29c78c5ebd" title="Less&#45;than comparison operator." alt="" coords="131,5,244,32"/>
+<area shape="rect" id="node4" href="$class_time.html#a4838503f3fd5f3e0247f5776977e39a7" title="Greater&#45;than comparison operator." alt="" coords="131,56,244,83"/>
+<area shape="rect" id="node3" href="$_wind_rec_type_8h.html#a0101f476249636e10dbfb681fce87bed" title=" " alt="" coords="5,5,83,32"/>
+<area shape="rect" id="node5" href="$_wind_rec_type_8h.html#a5baaa58abfdfa6c8f939af9c80d7f2a7" title=" " alt="" coords="5,56,83,83"/>
+</map>

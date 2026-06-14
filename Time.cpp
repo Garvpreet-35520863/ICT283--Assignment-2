@@ -27,12 +27,18 @@ Time::Time(int h, int m)
 
 // Setter for hour
 void Time::setHour(int h) {
-     hour = h;
+     if (h >= 0 && h < 24){
+        hour = h;}
+    else{
+        hour = 0;}
 }
 
 // Setter for minute
 void Time::setMinute(int m) {
-     minute = m;
+     if (m >= 0 && m < 60){
+        minute = m;}
+    else{
+        minute = 0;}
 }
 
 // Getter for hour
@@ -43,4 +49,26 @@ int Time::getHour() const {
 // Getter for minute
 int Time::getMinute() const {
      return minute;
+}
+
+bool Time::operator<(const Time& other) const{
+
+    if (hour != other.getHour()){
+        return (hour < other.getHour());
+    }
+    if (minute != other.getMinute()){
+        return (minute < other.getMinute());
+    }
+    return false;
+}
+
+bool Time::operator>(const Time& other) const{
+
+    if (hour != other.getHour()){
+        return (hour > other.getHour());
+    }
+    if (minute != other.getMinute()){
+        return (minute > other.getMinute());
+    }
+    return false;
 }

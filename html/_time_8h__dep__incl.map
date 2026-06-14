@@ -1,0 +1,10 @@
+<map id="Time.h" name="Time.h">
+<area shape="rect" id="node1" title="Represents time in hours and minutes." alt="" coords="219,5,281,32"/>
+<area shape="rect" id="node2" href="$_wind_rec_type_8h.html" title="Stores one complete weather record from the dataset." alt="" coords="134,80,249,107"/>
+<area shape="rect" id="node8" href="$_time_8cpp.html" title=" " alt="" coords="273,80,347,107"/>
+<area shape="rect" id="node3" href="$function_8h.html" title="Core processing and analysis functions for weather dataset." alt="" coords="123,229,201,256"/>
+<area shape="rect" id="node7" href="$io_8h.html" title="Input and output interface layer for weather data analysis system." alt="" coords="199,155,242,181"/>
+<area shape="rect" id="node4" href="$function_8cpp.html" title=" " alt="" coords="5,304,97,331"/>
+<area shape="rect" id="node5" href="$io_8cpp.html" title=" " alt="" coords="221,304,279,331"/>
+<area shape="rect" id="node6" href="$main_8cpp.html" title=" " alt="" coords="122,304,197,331"/>
+</map>

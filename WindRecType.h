@@ -24,11 +24,16 @@ struct WindRecType
     double temp;  ///< Ambient air temperature (°C)
     double solar; ///< Solar radiation (W/m^2 or converted later)
 };
+
 inline bool operator<(const WindRecType& a, const WindRecType& b) {
-    return a.d < b.d;
+    if (a.d < b.d) return true;
+    if (a.d > b.d) return false;
+    return a.t < b.t;
 }
 inline bool operator>(const WindRecType& a, const WindRecType& b) {
-    return a.d > b.d;
+    if (a.d > b.d) return true;
+    if (a.d < b.d) return false;
+    return a.t > b.t;
 }
 
 #endif

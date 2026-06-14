@@ -1,0 +1,4 @@
+<map id="calculateMean" name="calculateMean">
+<area shape="rect" id="node1" title="Calculates the arithmetic mean of a dataset." alt="" coords="5,5,112,32"/>
+<area shape="rect" id="node2" href="$statistics_8cpp.html#a488c5436a57d63795fc469932c0315c7" title="Calculates the total sum of a dataset." alt="" coords="160,5,263,32"/>
+</map>

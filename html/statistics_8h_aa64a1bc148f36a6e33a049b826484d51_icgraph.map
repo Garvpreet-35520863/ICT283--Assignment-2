@@ -1,0 +1,4 @@
+<map id="calculateMean" name="calculateMean">
+<area shape="rect" id="node1" title="Calculates the arithmetic mean of a dataset." alt="" coords="100,5,207,32"/>
+<area shape="rect" id="node2" href="$statistics_8cpp.html#aba983dafb0123de553c196f6d622233f" title="Calculates Mean Absolute Deviation (MAD)." alt="" coords="5,5,52,32"/>
+</map>

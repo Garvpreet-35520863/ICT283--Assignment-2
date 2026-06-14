@@ -1,0 +1,5 @@
+<map id="user_choice_2" name="user_choice_2">
+<area shape="rect" id="node1" title="Menu Option 2: Temperature statistics per month." alt="" coords="5,31,112,57"/>
+<area shape="rect" id="node2" href="$function_8h.html#af634cd6399dc07997cfc79d5ecaaf7a3" title="Gets validated year input from user." alt="" coords="174,5,246,32"/>
+<area shape="rect" id="node3" href="$io_8cpp.html#a97d3756be9afa73f5c235a1b3d771e8d" title="Displays results for Menu Option 2 (temperature statistics)." alt="" coords="160,56,260,83"/>
+</map>

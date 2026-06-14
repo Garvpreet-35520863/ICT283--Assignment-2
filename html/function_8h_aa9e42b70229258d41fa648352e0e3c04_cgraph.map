@@ -1,0 +1,12 @@
+<map id="menu" name="menu">
+<area shape="rect" id="node1" title="Main menu handler for user interaction." alt="" coords="5,107,60,133"/>
+<area shape="rect" id="node2" href="$io_8cpp.html#a326a5402ac6ca04e920142014edf0065" title="Displays exit message for the program." alt="" coords="111,5,211,32"/>
+<area shape="rect" id="node3" href="$function_8h.html#ac1e8324bcbc6cde619daaf38d7b82468" title="Menu Option 1: Wind speed statistics." alt="" coords="108,107,215,133"/>
+<area shape="rect" id="node7" href="$function_8h.html#a0cd82f71830b49ca42bee765bf8773fe" title="Menu Option 2: Temperature statistics per month." alt="" coords="108,208,215,235"/>
+<area shape="rect" id="node9" href="$function_8h.html#aa56f3bfc15b5aa515e1bfbec5186c2a5" title="Menu Option 3: Solar radiation totals per month." alt="" coords="108,56,215,83"/>
+<area shape="rect" id="node10" href="$function_8h.html#af3694b99834b0b1a4b1e204fb6b96402" title="Menu Option 4: Combined weather report." alt="" coords="108,157,215,184"/>
+<area shape="rect" id="node4" href="$function_8h.html#a187b281201d175fd315a8cfced98df3e" title="Gets validated month input from user." alt="" coords="271,56,354,83"/>
+<area shape="rect" id="node5" href="$function_8h.html#af634cd6399dc07997cfc79d5ecaaf7a3" title="Gets validated year input from user." alt="" coords="277,157,349,184"/>
+<area shape="rect" id="node6" href="$io_8cpp.html#a4e291cd2f5952c797f5403b2f361633e" title="Displays results for Menu Option 1 (wind statistics)." alt="" coords="263,107,363,133"/>
+<area shape="rect" id="node8" href="$io_8cpp.html#a97d3756be9afa73f5c235a1b3d771e8d" title="Displays results for Menu Option 2 (temperature statistics)." alt="" coords="263,208,363,235"/>
+</map>

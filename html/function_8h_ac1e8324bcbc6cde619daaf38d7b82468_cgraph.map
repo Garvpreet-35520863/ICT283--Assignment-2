@@ -1,0 +1,6 @@
+<map id="user_choice_1" name="user_choice_1">
+<area shape="rect" id="node1" title="Menu Option 1: Wind speed statistics." alt="" coords="5,56,112,83"/>
+<area shape="rect" id="node2" href="$function_8h.html#a187b281201d175fd315a8cfced98df3e" title="Gets validated month input from user." alt="" coords="169,5,251,32"/>
+<area shape="rect" id="node3" href="$function_8h.html#af634cd6399dc07997cfc79d5ecaaf7a3" title="Gets validated year input from user." alt="" coords="174,56,246,83"/>
+<area shape="rect" id="node4" href="$io_8cpp.html#a4e291cd2f5952c797f5403b2f361633e" title="Displays results for Menu Option 1 (wind statistics)." alt="" coords="160,107,260,133"/>
+</map>

@@ -1,5 +1,8 @@
 #include "function.h"
 
+typedef Map<int, Map<int, Bst<WindRecType>>> WeatherDB;
+typedef Map<int, Bst<WindRecType>> WeatherMonth;
+
 // Splits a CSV line into individual fields
 void splitCSV(const string& line, Vector<string>& fields)
 {
@@ -128,67 +131,70 @@ void read_time(string& line , int& h , int& m){
 }
 
 // Main menu handler
-//void menu(Map<int, Map<int, Bst<WindRecType>>>& Records, int choice, bool& exit){
-//
-//    switch (choice)
-//    {
-////        case 1:
-////            user_choice_1(Records);
-////            break;
-////        case 2:
-////            user_choice_2(Records);
-////            break;
-//        case 3:
-//            user_choice_3(Records);
-//            break;
-//        case 4:
-//            user_choice_4(Records);
-//            break;
-//        case 5:
-//            cout << "Exiting program. Goodbye!" <<endl;
-//            exit = true;
-//            return;
-//    }
-//}
+void menu(WeatherDB& Records, int choice, bool& exit){
+
+    switch (choice)
+    {
+        case 1:
+            user_choice_1(Records);
+            break;
+        case 2:
+            user_choice_2(Records);
+            break;
+        case 3:
+            user_choice_3(Records);
+            break;
+        case 4:
+            user_choice_4(Records);
+            break;
+        case 5:
+            print_menu_5();
+            exit = true;
+            return;
+        default:
+            return;
+    }
+}
 
 // Menu option 1: Wind speed stats for specific month/year
-void user_choice_1(Vector<WindRecType>& data){
+void user_choice_1(WeatherDB& data){
 
     int user_month;
     int user_year;
     ResultStruct OutResult;
 
-    user_month = get_month();
     user_year = get_year();
+    user_month = get_month();
 
     OutResult.month = user_month;
     OutResult.year = user_year;
     OutResult.hasData = false;
 
-    Vector<double> selected_data;
-
-    // Filter matching records
-    for(int i = 0; i<data.get_size(); i++){
-        if(data[i].d.getMonth() == user_month && data[i].d.getYear() == user_year){
-            selected_data.add(data[i].speed);
-        }
+    if(!data.contains(user_year)){
+        print_menu_1(OutResult);
+        return;
     }
-
-    // No data case
-    if (selected_data.get_size() == 0)
-    {
+    if (!(data.get(user_year).contains(user_month))){
         print_menu_1(OutResult);
         return;
     }
 
     OutResult.hasData = true;
+    DataStorage<WindRecType>::reset();
+    Bst<WindRecType>& Selected_Data = data.get(user_year).get(user_month);
+    Selected_Data.inOrder(DataStorage<WindRecType>::collect);
+
+    Vector<double> W_data;
+
+    for (int i = 0; i < DataStorage<WindRecType>::size(); i++){
+        W_data.add(DataStorage<WindRecType>::get(i).speed);
+    }
 
     // Calculate statistics
-    OutResult.wind_avg = calculateMean(selected_data);
-    OutResult.wind_sd = calculateStdDev(selected_data, OutResult.wind_avg);
+    OutResult.wind_avg = calculateMean(W_data);
+    OutResult.wind_sd = calculateStdDev(W_data, OutResult.wind_avg);
 
     print_menu_1(OutResult);
-    cout << endl;
 }
 
 // Gets valid month input from user
@@ -239,134 +245,143 @@ int get_year()
 }
 
 // Menu option 2: Monthly temperature stats for a year
-void user_choice_2(Vector<WindRecType>& data){
+void user_choice_2(WeatherDB& data){
 
     int year = get_year();
+    ResultStruct Result;
+    Result.hasData = false;
+    Result.year = year;
 
-    for(int j=1 ; j<=12; j++){
-        Vector<double> selected_data;
-        ResultStruct OutResult;
-
-        OutResult.year = year;
-        OutResult.hasData = false;
-        OutResult.month = j;
-
-        for(int i = 0; i<data.get_size(); i++){
-            if(data[i].d.getYear() == year && data[i].d.getMonth() == j){
-                selected_data.add(data[i].temp);
-            }
-        }
-
-        if (selected_data.get_size() == 0)
-        {
-            print_menu_2(OutResult);
-        }
-        else{
-            OutResult.hasData = true;
-            OutResult.temp_avg = calculateMean(selected_data);
-            OutResult.temp_sd = calculateStdDev(selected_data, OutResult.temp_avg);
-
-            print_menu_2(OutResult);
-        }
+    if(!data.contains(year)){
+        print_menu_2(Result, false);
+        return;
     }
-    cout<<endl;
+    WeatherMonth& data_month = data.get(year);
+    for(int i =1; i<=12; i++){
+
+        Result.month = i;
+        if(!data_month.contains(i)){
+        print_menu_2(Result, true);
+        continue; }
+
+        Result.hasData = true;
+
+        DataStorage<WindRecType>::reset();
+        data_month.get(i).inOrder(DataStorage<WindRecType>::collect);
+
+        Vector<double> T_data;
+        for(int j =0; j<DataStorage<WindRecType>::size(); j++){
+            T_data.add(DataStorage<WindRecType>::get(j).temp);
+        }
+
+        Result.temp_avg = calculateMean(T_data);
+        Result.temp_sd = calculateStdDev(T_data, Result.temp_avg);
+
+        print_menu_2(Result, true);
+    }
+
 }
 
 // Menu option 3: Monthly solar radiation totals
-void user_choice_3(Vector<WindRecType>& data){
+void user_choice_3(WeatherDB& data){
 
-    int year = get_year();
+    int month = get_month();
 
-    for(int j=1 ; j<=12; j++){
-        Vector<double> selected_data;
-        ResultStruct OutResult;
+    ResultStruct Result;
+    Result.hasData = false;
+    Result.month = month;
 
-        OutResult.year = year;
-        OutResult.hasData = false;
-        OutResult.month = j;
-
-        for(int i = 0; i<data.get_size(); i++){
-            if(data[i].d.getYear() == year && data[i].d.getMonth() == j){
-                selected_data.add(data[i].solar);
-            }
-        }
-
-        if (selected_data.get_size() == 0)
-        {
-            print_menu_3(OutResult);
-        }
-        else{
-            OutResult.hasData = true;
-            OutResult.solar_total = calculateTotal(selected_data);
-
-            print_menu_3(OutResult);
-        }
+    for(map<int, Map<int, Bst<WindRecType>>>::iterator outpair = data.begin(); outpair!= data.end(); ++outpair){
+        Result.year = outpair->first;
+        if(!data.get(outpair->first).contains(month)){
+        print_menu_3(Result);
+        continue;
     }
-    cout << endl;
+        DataStorage<WindRecType>::reset();
+        outpair->second.get(month).inOrder(DataStorage<WindRecType>::collect);
+
+        Vector<double> S_data;
+        Vector<double> T_data;
+        Vector<double> R_data;
+
+        for (int i = 0; i < DataStorage<WindRecType>::size(); i++)
+    {
+        S_data.add(DataStorage<WindRecType>::get(i).speed);
+        T_data.add(DataStorage<WindRecType>::get(i).temp);
+        R_data.add(DataStorage<WindRecType>::get(i).solar);
+    }
+
+        if(S_data.get_size() == 0 ||
+           T_data.get_size() == 0 ||
+           R_data.get_size() == 0){
+            continue;
+        }
+
+        Result.hasData = true;
+
+        double spcc_result = sPCC(S_data, T_data);
+        Result.S_T = spcc_result;
+        spcc_result = sPCC(S_data, R_data);
+        Result.S_R = spcc_result;
+        spcc_result = sPCC(T_data, R_data);
+        Result.T_R = spcc_result;
+
+        print_menu_3(Result);
+    }
 }
 
 // Menu option 4: Generate CSV report
-void user_choice_4(Vector<WindRecType>& data){
+void user_choice_4(WeatherDB& data){
 
-    ofstream outfile("WindTempSolar.csv");
-
-    // Write CSV header
-    outfile << "Month,Average Wind Speed(stdev), Average Ambient Temperature(stdev), Solar Radiation"<<endl;
+    Vector<ResultStruct> Result_data;
 
     int year = get_year();
-    outfile << year<<endl;
 
-    cout << "Generating CSV report..."<< endl;
-
-    for(int j=1 ; j<=12; j++){
-        Vector<double> wind_data;
-        Vector<double> temp_data;
-        Vector<double> solar_data;
-
-        ResultStruct OutResult;
-        OutResult.year = year;
-        OutResult.hasData = false;
-        OutResult.month = j;
-
-        // Collect data for each month
-        for(int i = 0; i<data.get_size(); i++){
-            if(data[i].d.getYear() == year && data[i].d.getMonth() == j){
-                wind_data.add(data[i].speed);
-                temp_data.add(data[i].temp);
-                solar_data.add(data[i].solar);
-            }
-        }
-
-        // Skip months with no data
-        if (wind_data.get_size() == 0 && temp_data.get_size() == 0 && solar_data.get_size() == 0)
-        {
-            continue;
-        }
-        else{
-            OutResult.hasData = true;
-
-            // Calculate statistics
-            OutResult.wind_avg = calculateMean(wind_data);
-            OutResult.wind_sd = calculateStdDev(wind_data, OutResult.wind_avg);
-            OutResult.temp_avg = calculateMean(temp_data);
-            OutResult.temp_sd = calculateStdDev(temp_data, OutResult.temp_avg);
-            OutResult.solar_total = calculateTotal(solar_data);
-
-            print_menu_4(OutResult, outfile);
-        }
-    }
-
-    // Check file creation
-    if (!outfile){
-        cout << "Error: Could not create output file."<<endl;
+    if(!data.contains(year)){
+        print_menu_4(Result_data, year);
         return;
     }
 
-    cout << "Report saved to WindTempSolar.csv"<< endl;
-    cout << endl;
+    WeatherMonth& temp = data.get(year);
+
+    for(map<int, Bst<WindRecType>>::iterator n = temp.begin(); n!= temp.end(); ++n){
+
+        ResultStruct Result;
+        DataStorage<WindRecType>::reset();
+        int month = n->first;
+        temp.get(month).inOrder(DataStorage<WindRecType>::collect);
+
+        Vector<double> S_data;
+        Vector<double> T_data;
+        Vector<double> R_data;
+
+        for (int i = 0; i < DataStorage<WindRecType>::size(); i++)
+    {
+        S_data.add(DataStorage<WindRecType>::get(i).speed);
+        T_data.add(DataStorage<WindRecType>::get(i).temp);
+        R_data.add(DataStorage<WindRecType>::get(i).solar);
+    }
+
+        if(S_data.get_size()!= 0 && T_data.get_size()!= 0 && R_data.get_size()!= 0){
+
+            Result.hasData = true;}
+
+        Result.month = month;
+        Result.wind_avg = calculateMean(S_data);
+        Result.wind_sd = calculateStdDev(S_data, Result.wind_avg);
+        Result.wind_mad = mad(S_data);
+        Result.temp_avg = calculateMean(T_data);
+        Result.temp_sd = calculateStdDev(T_data, Result.temp_avg);
+        Result.temp_mad = mad(T_data);
+        Result.solar_total = calculateTotal(R_data);
+
+        Result_data.add(Result);
+        }
+        print_menu_4(Result_data, year);
+
 }
 
-void intotree(int start, int end, Vector<Date>& data, Bst<Date>& tree) {
+void intotree(int start, int end, Vector<WindRecType>& data, Bst<WindRecType>& tree) {
     if (start > end) return;
 
     int mid = start + (end - start) / 2;
@@ -376,3 +391,37 @@ void intotree(int start, int end, Vector<Date>& data, Bst<Date>& tree) {
     intotree(start, mid - 1, data, tree);
     intotree(mid + 1, end, data, tree);
 }
+// Get data from tree
+Vector<WindRecType> Retrieve_Record(Bst<WindRecType>& tree){
+
+    DataStorage<WindRecType>::reset();
+    tree.inOrder(DataStorage<WindRecType>::collect);
+
+    Vector<WindRecType> data;
+    for(int i = 0; i < DataStorage<WindRecType>::size() ; i++){
+        data.add(DataStorage<WindRecType>::get(i));
+    }
+    return data;
+}
+
+// create a balanced tree
+void Balanced_tree(WeatherDB& Data)
+{
+    for (map<int, Map<int, Bst<WindRecType>>>::iterator outpair = Data.begin();
+         outpair != Data.end(); ++outpair)
+    {
+        for (map<int, Bst<WindRecType>>::iterator n = outpair->second.begin();
+             n != outpair->second.end(); ++n)
+        {
+            Vector<WindRecType> temp_data = Retrieve_Record(n->second);
+
+            Bst<WindRecType> newTree;
+
+            intotree(0, temp_data.get_size() - 1, temp_data, newTree);
+
+            n->second = newTree;
+        }
+    }
+}
+
+
